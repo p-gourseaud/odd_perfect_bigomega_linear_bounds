@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Improved Unconditional Linear Lower Bounds on Ω(n) in Terms of ω(n) for Odd Perfect Numbers (51/19 General and 78/29 for 3 ∤ n)"
+  description: >-
+    Unconditional Lean 4 + Mathlib proof over pure natural and integer arithmetic
+    (zero real numbers, zero external assumptions) of new linear lower bounds
+    relating the total number of prime factors Ω(n) (counted with multiplicity)
+    to the number of distinct prime factors ω(n) of an odd perfect number n:
+    (1) 51 * ω(n) <= 19 * Ω(n) + 96 (i.e., Ω(n) >= (51/19) ω(n) - 96/19) for
+    every odd perfect number n; (2) 78 * ω(n) <= 29 * Ω(n) + 69 (i.e.,
+    Ω(n) >= (78/29) ω(n) - 69/29) whenever 3 ∤ n; and (3) a strict anti-spoof
+    rejection witness on Descartes' historical odd spoof 198585576189 =
+    3^2 * 7^2 * 11^2 * 13^2 * 19^2 * 61 (ω = 6, Ω = 11: 19 * 11 + 96 = 305 <
+    306 = 51 * 6), where the previous Clayton–Hansen bound holds with equality.
+    Both inequalities strictly dominate Clayton and Hansen (Integers 23, #A79,
+    2023: (99/37) ω(n) - 187/37 in general and (51/19) ω(n) - 46/19 when 3 ∤ n)
+    for every ω(n) >= 0. The proof partitions prime factors r ≡ 1 (mod 3) into
+    Q = Q_1 ⊔ Q_2 ⊔ Q_0, establishes self-contained Eisenstein UFD non-existence
+    theorems over Z[ζ_3] for two- and three-factor products in Q_1 ∪ Q_2, proves
+    an exact swap-isolation theorem and a co-linking Q_0-surplus theorem forcing
+    total Q_0-multiplicity at least 3 on every double fiber, and discharges both
+    optimal integer dual certificates without denominators.
+  authors:
+    - "Pierre Gourseaud"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Pierre Gourseaud"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11R11"]
+
+sources:
+  - title: "p-gourseaud/perfect-number: Unconditional 51/19 and 78/29 linear lower bounds on Ω(n)/ω(n) for odd perfect numbers"
+    authors:
+      - "Pierre Gourseaud"
+    id: "https://github.com/p-gourseaud/perfect-number/tree/7756f11ddf400c80dde7e0d6904807c247d44ec0"
+    type: other
+    location: >-
+      GitHub Lean 4 repository, commit 7756f11ddf400c80dde7e0d6904807c247d44ec0,
+      files strategy/Strategy/Proofs/EisensteinPhi3.lean, Phi3LinkingMap.lean,
+      and BigOmegaLinearBounds.lean, declarations
+      Strategy.Proofs.odd_perfect_bigOmega_ge_51_19,
+      Strategy.Proofs.odd_perfect_not_three_dvd_bigOmega_ge_78_29, and
+      Strategy.Proofs.descartesSpoof_violates_51_19; also archived at
+      https://doi.org/10.5281/zenodo.25443766
+    relationship: adapts
+    license: "Apache-2.0"
+    author_endorsement: participated
+    note: >-
+      Original Lean 4 development by Pierre Gourseaud where these 51/19 and
+      78/29 bounds first appeared. The present standalone repository extracts
+      only the minimal 4-module unconditional dependency closure for
+      Challenge/Solution verification via lake comparator and Palomar
+      registration.
+  - title: "On inequalities involving counts of the prime factors of an odd perfect number"
+    authors:
+      - "Graeme Clayton"
+      - "Cody S. Hansen"
+    id: "https://arxiv.org/abs/2303.11974"
+    type: paper
+    location: "Integers 23 (2023), #A79, Theorems 1.3 and 1.4"
+    relationship: background
+    note: >-
+      Established the previous best unconditional linear bounds
+      Ω(n) >= (99/37) ω(n) - 187/37 in general and
+      Ω(n) >= (51/19) ω(n) - 46/19 when 3 ∤ n, both strictly improved here for
+      every ω(n) >= 0.
+  - title: "Prime factors of Φ_3(x) of the same form"
+    authors:
+      - "Cody S. Hansen"
+      - "Pace P. Nielsen"
+    id: "https://arxiv.org/abs/2204.08971"
+    type: paper
+    location: "Integers 22 (2022), #A71"
+    relationship: background
+    note: >-
+      Pioneered the Eisenstein-integer analysis of multiplicative equations
+      Φ_3(x) = Φ_3(a_1)...Φ_3(a_n) with prime factors Φ_3(a_i); expanded in
+      Cody S. Hansen's 2025 BYU MS thesis (ETD 10748).
+  - title: "On the number of prime factors of an odd perfect number"
+    authors:
+      - "Pascal Ochem"
+      - "Michaël Rao"
+    id: "https://doi.org/10.1090/S0025-5718-2013-02776-7"
+    type: paper
+    location: "Math. Comp. 83(289) (2014), 2435–2439"
+    relationship: background
+    note: >-
+      Initiated unconditional linear lower bounds Ω(n) >= (18/7) ω(n) - 31/7
+      and (8/3) ω(n) - 7/3 (3 ∤ n).
+  - title: "On the number of total prime factors of an odd perfect number"
+    authors:
+      - "Joshua Zelinsky"
+    id: "https://arxiv.org/abs/1810.13063"
+    type: paper
+    location: "arXiv:1810.13063 (2018)"
+    relationship: background
+    note: >-
+      Improved the unconditional slopes to 66/25 (general) and 302/113 (3 ∤ n).
+
+related_formalizations:
+  - id: "https://github.com/p-gourseaud/perfect-number"
+    relationship: adapts
+    note: >-
+      Parent repository by the same author (commit
+      7756f11ddf400c80dde7e0d6904807c247d44ec0). Extracts only the 4-module
+      unconditional closure (Euler, EisensteinPhi3, Phi3LinkingMap,
+      BigOmegaLinearBounds), omitting all unrelated and conditional modules.
+
+status:
+  scope: >-
+    Complete, unconditional Lean 4 proof of three statements expressed directly
+    over ℕ using exclusively standard Mathlib definitions (Nat.Perfect, Odd,
+    Nat.primeFactors, Nat.primeFactorsList):
+    (1) 51 * ω(n) <= 19 * Ω(n) + 96 for every odd perfect number n;
+    (2) 78 * ω(n) <= 29 * Ω(n) + 69 for every odd perfect number n with 3 ∤ n;
+    (3) strict rejection witness on Descartes' odd spoof 198585576189
+    (19 * Ω + 96 = 305 < 306 = 51 * ω).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "odd_perfect_bigOmega_ge_51_19"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "odd_perfect_not_three_dvd_bigOmega_ge_78_29"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "descartesSpoof_violates_51_19"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Multi-role agentic Lean 4 workflow (mathematical strategist, exact
+        rational LP / SymPy counterexample prober, Lean 4 formalizer, and
+        independent 6-point auditor) gated by Lean v4.37.0 (-DwarningAsError=true)
+        and 6-kernel lake comparator --paranoid.
+      cost:
+        wall_time: "~3 hours end-to-end (discovery, LP certification, Lean formalization, and standalone extraction)"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation + API inference"
+      prompting_notes: >-
+        Exact rational LP discovery of the Q = Q_1 ⊔ Q_2 ⊔ Q_0 Eisenstein
+        partition and co-linking Q_0-surplus theorem, verified via exact
+        fractions.Fraction primal-dual certificates, followed by self-contained
+        Eisenstein UFD formalization over Z[ζ_3] (zero custom global typeclass
+        instances) and denominator-free integer linear combinations in Lean 4.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed by Pierre Gourseaud with substantial AI assistance (Gemini 4 via
+    Antigravity CLI). All proofs are deterministically checked by Lean's kernel
+    and independent checkers (lean4lean, NanoDa, con-leche, con-ron) via lake
+    comparator; Challenge.lean was audited manually against Mathlib definitions.
+
+fidelity:
+  divergences: >-
+    None. All advertised statements in Challenge.lean are stated directly over
+    Mathlib's Nat.Perfect, Odd, Nat.primeFactors.card, and
+    Nat.primeFactorsList.length with zero custom definitions or weakened
+    hypotheses.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Statement surface (Challenge.lean, 43 lines) audited manually by the author
+    for exact fidelity to Nat.Perfect, ω(n), and Ω(n); proofs verified
+    mechanically across six independent kernels via lake comparator --paranoid.
+    No external human peer review yet.
+
+alignment:
+  statements:
+    - source: "General odd perfect number linear bound: 51 * ω(n) <= 19 * Ω(n) + 96"
+      lean: "odd_perfect_bigOmega_ge_51_19"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional for every odd perfect number n; dominates Clayton–Hansen (99/37) for all ω >= 0."
+    - source: "Case 3 ∤ n linear bound: 78 * ω(n) <= 29 * Ω(n) + 69"
+      lean: "odd_perfect_not_three_dvd_bigOmega_ge_78_29"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional for every odd perfect number n not divisible by 3; dominates Clayton–Hansen (51/19) for all ω >= 0."
+    - source: "Strict rejection of Descartes' odd spoof 198585576189 (305 < 306)"
+      lean: "descartesSpoof_violates_51_19"
+      module: "Solution"
+      status: "proved"
+      note: "Certifies 19 * Ω(198585576189) + 96 = 305 < 306 = 51 * ω(198585576189)."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, lake comparator, and PalomarRegistry/PalomarTemplate.
