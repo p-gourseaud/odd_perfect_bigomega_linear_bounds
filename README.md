@@ -1,45 +1,50 @@
-# Improved Linear Lower Bounds on $\Omega(n)$ in Terms of $\omega(n)$ for Odd Perfect Numbers
+# Unconditional Linear Lower Bounds on $\Omega(n)$ in Terms of $\omega(n)$ for Odd Perfect Numbers
 
 [![CI](https://github.com/p-gourseaud/odd_perfect_bigomega_linear_bounds/actions/workflows/ci.yml/badge.svg)](https://github.com/p-gourseaud/odd_perfect_bigomega_linear_bounds/actions/workflows/ci.yml)
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.37.0-3B82F6)](lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2EA44F)](LICENSE)
 
-Standalone, unconditional Lean 4 (`v4.37.0`) + Mathlib formalization of new linear lower bounds relating $\Omega(n)$ (number of prime factors counted with multiplicity) to $\omega(n)$ (number of distinct prime factors) for odd perfect numbers (`Nat.Perfect n`), verified with `lake comparator` across six independent kernels for registration on [Palomar](https://palomar-registry.org/) ([submission form](https://submit.palomar-registry.org/)).
+Standalone, unconditional Lean 4 (`v4.37.0`) + Mathlib formalization of two linear lower bounds relating $\Omega(n)$ (number of prime factors counted with multiplicity) to $\omega(n)$ (number of distinct prime factors) for odd perfect numbers (`Nat.Perfect n`), packaged for `lake comparator` verification and registration on [Palomar](https://palomar-registry.org/) ([submission form](https://submit.palomar-registry.org/)).
 
 This proof first appeared in the author's parent Lean 4 repository [`p-gourseaud/perfect-number`](https://github.com/p-gourseaud/perfect-number) (commit `7756f11ddf400c80dde7e0d6904807c247d44ec0`, files `strategy/Strategy/Proofs/EisensteinPhi3.lean`, `Phi3LinkingMap.lean`, and `BigOmegaLinearBounds.lean`, archived at Zenodo DOI [`10.5281/zenodo.25443766`](https://doi.org/10.5281/zenodo.25443766)). The present repository extracts only its minimal 4-module unconditional dependency closure for standalone `lake comparator` verification.
 
 ## Main Statements (`Challenge.lean` — Zero Custom Definitions)
 
-All statements in [`Challenge.lean`](Challenge.lean) use exclusively standard Mathlib definitions (`Nat.Perfect`, `Odd`, `Nat.primeFactors`, `Nat.primeFactorsList`), with zero custom definitions and zero external hypotheses:
+All statements in [`Challenge.lean`](Challenge.lean) use exclusively standard Mathlib definitions (`Nat.Perfect`, `Odd`, `Nat.primeFactors`, `Nat.primeFactorsList`), with zero custom definitions and zero external hypotheses. Because `Nat.Perfect n` requires $0 < n$ (and `Odd n` forces $n \ge 3$), the degenerate $n = 0$ case is excluded and `n.primeFactors.card` and `n.primeFactorsList.length` coincide with $\omega(n)$ and $\Omega(n)$ throughout the stated domain:
 
-1. **General unconditional linear bound** (`odd_perfect_bigOmega_ge_51_19`):
+1. **General unconditional linear lower bound** (`OddPerfectBigOmega.odd_perfect_bigOmega_ge_51_19`):
    $$\forall n \in \mathbb{N},\quad \mathrm{Odd}(n) \implies \mathrm{Perfect}(n) \implies 51\,\omega(n) \le 19\,\Omega(n) + 96,$$
    i.e., $\Omega(n) \ge \frac{51}{19}\,\omega(n) - \frac{96}{19} \approx 2.68421\,\omega(n) - 5.05263$.
-2. **Case $3 \nmid n$ unconditional linear bound** (`odd_perfect_not_three_dvd_bigOmega_ge_78_29`):
+2. **Case $3 \nmid n$ unconditional linear lower bound** (`OddPerfectBigOmega.odd_perfect_not_three_dvd_bigOmega_ge_78_29`):
    $$\forall n \in \mathbb{N},\quad \mathrm{Odd}(n) \implies \mathrm{Perfect}(n) \implies 3 \nmid n \implies 78\,\omega(n) \le 29\,\Omega(n) + 69,$$
    i.e., $\Omega(n) \ge \frac{78}{29}\,\omega(n) - \frac{69}{29} \approx 2.68966\,\omega(n) - 2.37931$.
-3. **Strict anti-spoof rejection on Descartes' odd spoof** (`descartesSpoof_violates_51_19`):
-   For $N_D = 198{,}585{,}576{,}189 = 3^2 \cdot 7^2 \cdot 11^2 \cdot 13^2 \cdot 19^2 \cdot 61$ ($\omega = 6$, $\Omega = 11$),
-   $$19\,\Omega(N_D) + 96 = 305 < 306 = 51\,\omega(N_D),$$
-   strictly rejecting Descartes' odd spoof (where Clayton–Hansen's bound holds with equality).
 
 ## Literature Context
 
 | Reference | General Bound | $3 \nmid n$ Bound | General / $3 \nmid n$ Slopes |
 | :--- | :--- | :--- | :---: |
 | Euler (1849) | $2\omega(n) - 1$ | $2\omega(n) - 1$ | $2.00000$ / $2.00000$ |
-| Ochem & Rao (2014) | $\frac{18}{7}\omega(n) - \frac{31}{7}$ | $\frac{8}{3}\omega(n) - \frac{7}{3}$ | $2.57143$ / $2.66667$ |
-| Zelinsky (2018) | $\frac{66}{25}\omega(n) - 5$ | $\frac{302}{113}\omega(n) - \frac{286}{113}$ | $2.64000$ / $2.67257$ |
-| Clayton & Hansen (*Integers* 23, 2023) | $\frac{99}{37}\omega(n) - \frac{187}{37}$ | $\frac{51}{19}\omega(n) - \frac{46}{19}$ | $2.67568$ / $2.68421$ |
+| Ochem & Rao (*Math. Comp.* 83, 2014) | $\frac{18}{7}\omega(n) - \frac{31}{7}$ | $\frac{8}{3}\omega(n) - \frac{7}{3}$ | $2.57143$ / $2.66667$ |
+| Zelinsky (arXiv:1810.13063, 2018) | $\frac{66}{25}\omega(n) - 5$ | $\frac{302}{113}\omega(n) - \frac{286}{113}$ | $2.64000$ / $2.67257$ |
+| Clayton & Hansen (*Integers* 23, #A79, 2023) | $\frac{99}{37}\omega(n) - \frac{187}{37}$ | $\frac{51}{19}\omega(n) - \frac{46}{19}$ | $2.67568$ / $2.68421$ |
 | **This formalization** | **$\frac{51}{19}\omega(n) - \frac{96}{19}$** | **$\frac{78}{29}\omega(n) - \frac{69}{29}$** | **$2.68421$ / $2.68966$** |
 
-Both bounds strictly dominate Clayton–Hansen (2023) (and Hansen's 2025 BYU MS thesis, ETD 10748) for every $\omega(n) \ge 0$. Building on the Eisenstein-ring analysis of $\Phi_3(x)$ pioneered by Hansen & Nielsen (*Integers* 22, 2022, #A71), the proof partitions $Q = Q_1 \sqcup Q_2 \sqcup Q_0$, proves uniform two- and three-factor zero-solution theorems in $\mathbb{Z}[\zeta_3]$ for both $s^2+s+1$ and $3s^2+3s+1$, establishes exact swap isolation and a co-linking $Q_0$-surplus theorem, and discharges exact integer dual certificates.
+Both inequalities strictly improve the bounds of Clayton and Hansen (2023) for every $\omega(n) \ge 0$ (by $(6\omega(n)+1)/703$ in general and $(3\omega(n)+23)/551$ when $3 \nmid n$), building on the Eisenstein-integer framework of Hansen & Nielsen (*Integers* 22, #A71, 2022) and Cody S. Hansen's 2025 BYU MS thesis (ETD 10748). Literature was compared against the cited works above; no claim of exhaustive literature coverage beyond them is made.
+
+## Proof Architecture
+
+The advertised statements are formulated directly over $\mathbb{N}$; the unconditional proof (`0 sorry`, axioms `[propext, Quot.sound, Classical.choice]`, zero real numbers) is structured across four modules in [`Proofs/`](Proofs/) combining elementary $\mathbb{N}/\mathbb{Z}$ arithmetic, finite-field modular arithmetic in `ZMod`, and `decide`/`norm_num` finite case checks:
+
+- **[`Proofs/Euler.lean`](Proofs/Euler.lean)** (`canonical_decomposition`): self-contained proof of Euler's odd perfect number theorem $n = p^\alpha m^2$ ($p \equiv \alpha \equiv 1 \pmod 4$, $\gcd(p, m) = 1$, $p$ prime) and basic $\sigma(q^e)$ identities.
+- **[`Proofs/EisensteinPhi3.lean`](Proofs/EisensteinPhi3.lean)**: explicit model `Eis` of the Eisenstein integers $\mathbb{Z}[\omega]$ ($\omega^2 + \omega + 1 = 0$) over $\mathbb{Z} \times \mathbb{Z}$ (zero global typeclass instances, `decide`-checked small unit/norm cases), proving Euclidean division (`eis_euclid_step`), Bézout's identity (`eisBezout`), prime divisibility, disjointness of the prime classes $Q_1 = \{r \text{ prime} : r = q^2+q+1,\ q \equiv 2 \pmod 3\}$ and $Q_2 = \{r \text{ prime} : 3r = q^2+q+1,\ q \equiv 1 \pmod 3\}$ (`disjoint_Q1_Q2`), and non-existence of two- and three-factor products in $Q_1 \cup Q_2$ representing $s^2+s+1$ or $3s^2+3s+1$ (`no_phi3_eq_prod_two_Q12`, `no_phi3_div3_eq_prod_two_Q12`, `no_phi3_eq_prod_three_Q111_Q112_Q222`). These UFD obstructions rely essentially on genuine primality of the factors.
+- **[`Proofs/Phi3LinkingMap.lean`](Proofs/Phi3LinkingMap.lean)**: elementary $\mathbb{N}/\mathbb{Z}$ and `ZMod` finite-field modular arithmetic (with `decide` checks for small cases) establishing residue-class constraints on prime factors of $\Phi_3(q) = q^2+q+1$ (`phi3_prime_factor_mod_three`), the fiber-cardinality bound (`fiber_card_le_two` via `ZMod`), exact swap isolation (`swap_exact_and_isolation`), largest-prime non-membership in $Q_1 \cup Q_2$ (`s31_max_prime_not_Q12`), and the co-linking $Q_0$-surplus theorems (`lemma_4_1_and_colink`, `lemma_4_2_and_colink`).
+- **[`Proofs/BigOmegaLinearBounds.lean`](Proofs/BigOmegaLinearBounds.lean)**: combines the $\sigma$-valuation flux conservation identity (`sigma_valuation_flux`) with the partition $Q = Q_1 \cup Q_2 \cup Q_0$ of prime factors $r \equiv 1 \pmod 3$, the linking map `linkMap` and double-fiber bounds (`s22_s31_linking_bounds`, `s32_122_q2_ge_two`), and denominator-free integer linear programming dual certificates (`lp_not_three_dvd`, `lp_three_dvd`) plus `decide`/`norm_num` checks to close `odd_perfect_not_three_dvd_bigOmega_ge_78_29` and `odd_perfect_bigOmega_ge_51_19`.
 
 ## Repository Layout
 
-- [`Challenge.lean`](Challenge.lean) — minimal statement-only surface audited by readers (43 lines, Mathlib imports only; deliberate `sorry`s).
-- [`Solution.lean`](Solution.lean) — discharges all three advertised theorems (`0 sorry`, zero warnings, standard axioms `[propext, Quot.sound, Classical.choice]`).
-- [`Proofs/`](Proofs/) — minimal 4-module pure-`ℕ`/`ℤ` proof library (`Euler.lean`, `EisensteinPhi3.lean`, `Phi3LinkingMap.lean`, `BigOmegaLinearBounds.lean`).
+- [`Challenge.lean`](Challenge.lean) — minimal statement-only surface audited by readers (47 lines, Mathlib imports only; deliberate `sorry`s).
+- [`Solution.lean`](Solution.lean) — discharges both advertised theorems (`0 sorry`, zero warnings, standard axioms `[propext, Quot.sound, Classical.choice]`).
+- [`Proofs/`](Proofs/) — minimal 4-module unconditional proof library (`Euler.lean`, `EisensteinPhi3.lean`, `Phi3LinkingMap.lean`, `BigOmegaLinearBounds.lean`).
 - [`comparator.json`](comparator.json) — configuration for `lake comparator`.
 - [`formalization.yaml`](formalization.yaml) — Palomar `v0.4` metadata including AI-assistance disclosure.
 
@@ -55,4 +60,4 @@ lake build Challenge Solution
 
 ## AI Assistance Disclosure & License
 
-Developed by **Pierre Gourseaud** (ORCID [`0009-0007-6909-4737`](https://orcid.org/0009-0007-6909-4737)) with substantial AI assistance (Gemini 4 via Antigravity CLI) under deterministic Lean `v4.37.0` kernel gating and 6-kernel `lake comparator --paranoid` verification. Licensed under [Apache-2.0](LICENSE).
+Developed by **Pierre Gourseaud** (ORCID [`0009-0007-6909-4737`](https://orcid.org/0009-0007-6909-4737)) with substantial AI assistance (Gemini 4 via Antigravity CLI). Proofs were verified mechanically by Lean's default kernel, NanoDa, and con-ron via `./scripts/verify-comparator.sh` (`lake comparator`). Licensed under [Apache-2.0](LICENSE).

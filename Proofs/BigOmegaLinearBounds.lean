@@ -10,19 +10,17 @@ import Mathlib.Tactic.Zify
 /-!
 # Unconditional Linear Lower Bounds on `Ω(n)` in Terms of `ω(n)` for Odd Perfect Numbers
 
-Pure `ℕ`/`ℤ` formalization (zero `ℝ`, zero `sorry`, zero `axiom`, zero `native_decide`,
-zero global `instance` [`IMP-06`]) of three unconditional theorems:
+Elementary Lean 4 formalization combining `ℕ`/`ℤ` arithmetic (`ℤ[ω]` Eisenstein integers in
+`Proofs.EisensteinPhi3`), `ZMod` modular arithmetic (`Proofs.Phi3LinkingMap`), and
+`decide`/`norm_num` finite checks (with no real numbers and no global typeclass instances)
+of two unconditional linear lower bounds:
 
 1. **`odd_perfect_not_three_dvd_bigOmega_ge_78_29`**:
    If `n` is an odd perfect number with `¬ (3 ∣ n)`, then `78 * omega n ≤ 29 * bigOmega n + 69`
-   (i.e. `Ω(n) ≥ (78/29) ω(n) - 69/29`, beating Clayton–Hansen 2023 `51/19`).
+   (i.e. `Ω(n) ≥ (78/29) ω(n) - 69/29`, improving Clayton–Hansen 2023 `51/19`).
 2. **`odd_perfect_bigOmega_ge_51_19`**:
    For every odd perfect number `n`, `51 * omega n ≤ 19 * bigOmega n + 96`
-   (i.e. `Ω(n) ≥ (51/19) ω(n) - 96/19`, beating Clayton–Hansen 2023 `99/37`).
-3. **`descartesSpoof_violates_51_19`**:
-   Descartes' spoof `198585576189 = 3² · 7² · 11² · 13² · 19² · 61` (`ω = 6`, `Ω = 11`)
-   strictly violates the `51/19` bound (`19 * 11 + 96 = 305 < 306 = 51 * 6`), confirming
-   the theorem is genuinely anti-spoof.
+   (i.e. `Ω(n) ≥ (51/19) ω(n) - 96/19`, improving Clayton–Hansen 2023 `99/37`).
 -/
 
 public section
@@ -504,7 +502,7 @@ private theorem card_le_two_of_triple {s : Finset ℕ}
   · exact hz_x h2.symm
   · exact hz_y h3.symm
 
-/-! ### Part 2 — Pure Linear Programming Closure Lemmas (`IMP-03` Clean) -/
+/-! ### Part 2 — Integer Linear Programming Closure Lemmas -/
 
 private theorem lp_not_three_dvd
     (tA tB t2 s1 s2 s3 s4 EA EB ET2 α d1 om Om : ℕ)
@@ -566,11 +564,11 @@ private theorem lp_three_dvd
       linarith only [hcomb1, hcomb2, hQ1, hQ2, hQS, hom, hOm, hα]
   omega
 
-/-! ### Part 3 — Theorem 1: Case `¬ (3 ∣ n)` (`78/29` Record Bound) -/
+/-! ### Part 3 — Theorem 2: Case `¬ (3 ∣ n)` (`78/29` Bound) -/
 
-/-- **Record Theorem 1 (`3 ∤ n`)**: Every odd perfect number `n` not divisible by `3`
+/-- **Theorem 2 (`3 ∤ n`)**: Every odd perfect number `n` not divisible by `3`
 satisfies `78 * omega n ≤ 29 * bigOmega n + 69` (`Ω(n) ≥ (78/29) ω(n) - 69/29`),
-strictly beating Clayton–Hansen (2023) `51/19`. -/
+strictly improving Clayton–Hansen (2023) `51/19`. -/
 theorem odd_perfect_not_three_dvd_bigOmega_ge_78_29
     (n : ℕ) (hodd : Odd n) (hperf : Nat.Perfect n) (h3 : ¬ (3 ∣ n)) :
     78 * omega n ≤ 29 * bigOmega n + 69 := by
@@ -1310,7 +1308,7 @@ private theorem phi3_mod1_sum_Q {Q : Finset ℕ} {q : ℕ} (hq3 : q % 3 = 1)
   rw [hsum_k, sum_factorization_eq_bigOmega_of_subset hk_ne hk_sub, hbo]
   omega
 
-/-! ### Part 5 — Theorem 2: General Unconditional `51/19` Record Bound -/
+/-! ### Part 5 — Theorem 1: General Unconditional `51/19` Bound -/
 
 /-- Case `3 ∣ n` of the `51/19` bound. -/
 private theorem odd_perfect_three_dvd_bigOmega_ge_51_19
@@ -1780,9 +1778,9 @@ private theorem odd_perfect_three_dvd_bigOmega_ge_51_19
     (n.factorization 3) P.α d1 d2 d0 (omega n) (bigOmega n)
     hd_cases hα_pos hom hOm hQ1_eq hQ2_eq hQS_eq hE1 hE2 hE0 hET2 hF3 hL1 hL2 hM0 hM2 hMT
 
-/-- **Record Theorem 2 (Unconditional)**: Every odd perfect number `n` satisfies
+/-- **Theorem 1 (Unconditional)**: Every odd perfect number `n` satisfies
 `51 * omega n ≤ 19 * bigOmega n + 96` (`Ω(n) ≥ (51/19) ω(n) - 96/19`),
-strictly beating Clayton–Hansen (2023) `99/37`. -/
+strictly improving Clayton–Hansen (2023) `99/37`. -/
 theorem odd_perfect_bigOmega_ge_51_19
     (n : ℕ) (hodd : Odd n) (hperf : Nat.Perfect n) :
     51 * omega n ≤ 19 * bigOmega n + 96 := by
@@ -1790,57 +1788,5 @@ theorem odd_perfect_bigOmega_ge_51_19
   · exact odd_perfect_three_dvd_bigOmega_ge_51_19 n hodd hperf h3
   · have h78 := odd_perfect_not_three_dvd_bigOmega_ge_78_29 n hodd hperf h3
     omega
-
-/-! ### Part 6 — Theorem 3: Anti-Spoof Filter on Descartes' Spoof -/
-
-private theorem primeFactors_prime_pow_eq {p k : ℕ} (hp : p.Prime) (hk : k ≠ 0) :
-    (p ^ k).primeFactors = {p} := by
-  ext q
-  simp only [Nat.mem_primeFactors, Finset.mem_singleton]
-  constructor
-  · rintro ⟨hq, hdvd, _⟩
-    exact (hp.eq_one_or_self_of_dvd q (hq.dvd_of_dvd_pow hdvd)).resolve_left hq.ne_one
-  · rintro rfl
-    exact ⟨hp, dvd_pow_self q hk, pow_ne_zero k hp.ne_zero⟩
-
-/-- **Anti-Spoof Filter**: Descartes' spoof `198585576189 = 3² · 7² · 11² · 13² · 19² · 61`
-(`ω = 6`, `Ω = 11`) strictly violates the `51/19` bound (`19 * 11 + 96 = 305 < 306 = 51 * 6`). -/
-theorem descartesSpoof_violates_51_19 :
-    19 * bigOmega 198585576189 + 96 < 51 * omega 198585576189 := by
-  have hfact : (198585576189 : ℕ) = 3 ^ 2 * 7 ^ 2 * 11 ^ 2 * 13 ^ 2 * 19 ^ 2 * 61 ^ 1 := by
-    norm_num
-  have hp3 : Nat.Prime 3 := by decide
-  have hp7 : Nat.Prime 7 := by decide
-  have hp11 : Nat.Prime 11 := by decide
-  have hp13 : Nat.Prime 13 := by decide
-  have hp19 : Nat.Prime 19 := by decide
-  have hp61 : Nat.Prime 61 := by decide
-  have hOm : bigOmega 198585576189 = 11 := by
-    rw [hfact,
-      bigOmega_mul (by positivity) (by positivity),
-      bigOmega_mul (by positivity) (by positivity),
-      bigOmega_mul (by positivity) (by positivity),
-      bigOmega_mul (by positivity) (by positivity),
-      bigOmega_mul (by positivity) (by positivity),
-      bigOmega_prime_pow hp3 2, bigOmega_prime_pow hp7 2,
-      bigOmega_prime_pow hp11 2, bigOmega_prime_pow hp13 2,
-      bigOmega_prime_pow hp19 2, bigOmega_prime_pow hp61 1]
-  have hom : omega 198585576189 = 6 := by
-    unfold omega
-    rw [hfact,
-      Nat.primeFactors_mul (by positivity) (by positivity),
-      Nat.primeFactors_mul (by positivity) (by positivity),
-      Nat.primeFactors_mul (by positivity) (by positivity),
-      Nat.primeFactors_mul (by positivity) (by positivity),
-      Nat.primeFactors_mul (by positivity) (by positivity),
-      primeFactors_prime_pow_eq hp3 (by decide),
-      primeFactors_prime_pow_eq hp7 (by decide),
-      primeFactors_prime_pow_eq hp11 (by decide),
-      primeFactors_prime_pow_eq hp13 (by decide),
-      primeFactors_prime_pow_eq hp19 (by decide),
-      primeFactors_prime_pow_eq hp61 (by decide)]
-    decide
-  rw [hOm, hom]
-  decide
 
 end Proofs

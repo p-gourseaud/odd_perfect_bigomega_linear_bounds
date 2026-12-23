@@ -11,11 +11,10 @@ import Mathlib.Tactic.Zify
 /-!
 # Linking Map and Co-Linking Obstructions for `Φ₃(q) = q² + q + 1`
 
-Elementary `ℕ`/`ℤ` lemmas governing prime factorizations of `q² + q + 1` and the
-linking map `ℓ : S_{2,2} ∪ S_{3,1} → Q₀`, combining modular arithmetic with the
-Eisenstein obstructions from `Strategy.Proofs.EisensteinPhi3`.
-
-Zero `ℝ`, zero `sorry`, zero `axiom`, zero `native_decide`, zero global `instance` (`IMP-06`).
+Elementary `ℕ`/`ℤ` and finite-field `ZMod` modular-arithmetic lemmas (with `decide` checks
+for small cases) governing prime factorizations of `q² + q + 1` and the linking map
+`ℓ : S_{2,2} ∪ S_{3,1} → Q₀`, combining modular arguments with the Eisenstein obstructions
+from `Proofs.EisensteinPhi3`.
 -/
 
 public section

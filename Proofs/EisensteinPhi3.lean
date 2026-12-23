@@ -8,9 +8,8 @@ import Mathlib.Tactic.Zify
 /-!
 # Eisenstein Factorization Obstructions for `Φ₃(s) = s² + s + 1`
 
-Pure `ℕ`/`ℤ` arithmetic in the ring of Eisenstein integers `ℤ[ω]` (`ω² + ω + 1 = 0`),
-with **zero** global typeclass instances (`IMP-06`), **zero** `ℝ`, **zero** `sorry`,
-and **zero** `native_decide`.
+Elementary `ℕ`/`ℤ` arithmetic in the ring of Eisenstein integers `ℤ[ω]` (`ω² + ω + 1 = 0`),
+with `decide`-checked small cases, zero global typeclass instances, and no real numbers.
 
 ## Exported Definitions & Theorems
 
