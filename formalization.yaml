@@ -17,11 +17,19 @@ project:
     (Integers 23, #A79, 2023: (99/37) ω(n) - 187/37 in general and
     (51/19) ω(n) - 46/19 when 3 ∤ n) for every ω(n) >= 0 (by (6ω+1)/703 and
     (3ω+23)/551 respectively). The proof combines elementary ℕ/ℤ arithmetic in
-    an explicit Eisenstein-integer model Z[ω] (establishing non-existence of
-    two- and three-factor products in Q_1 ∪ Q_2 for s^2+s+1 and 3s^2+3s+1),
-    finite-field modular arithmetic in ZMod (for fiber-size and swap-isolation
-    bounds), co-linking Q_0-surplus bounds on double fibers, denominator-free
-    integer linear combinations, and decide/norm_num finite case checks.
+    an explicit Eisenstein-integer model Z[ω] (excluding all two-factor
+    products from Q_1 ∪ Q_2 for both s^2 + s + 1 and 3s^2 + 3s + 1, and
+    excluding three-factor products for s^2 + s + 1 alone across the patterns
+    (Q_1, Q_1, Q_1), (Q_1, Q_1, Q_2), and (Q_2, Q_2, Q_2) up to permutation,
+    so any remaining three-factor product in Q_1 ∪ Q_2 for s^2 + s + 1 has
+    pattern (Q_1, Q_2, Q_2) and contributes two Q_2 factors), finite-field
+    modular arithmetic in ZMod for the prime-factor residue lemma
+    (r | q^2 + q + 1 implies r = 3 or r ≡ 1 (mod 3), feeding auxiliary lemmas
+    in Phi3LinkingMap), exact integer formulas and divisibility for swap
+    isolation, a case analysis combining injectivity and co-linking identities
+    for the fiber-size bound (<= 2) and Q_0-surplus bounds on double fibers,
+    denominator-free integer linear combinations, and decide/norm_num finite
+    case checks.
   authors:
     - "Pierre Gourseaud"
   license: "Apache-2.0"
@@ -168,9 +176,11 @@ automation:
         partition and co-linking Q_0-surplus theorem, verified via exact
         fractions.Fraction primal-dual certificates, followed by an explicit
         Eisenstein-integer UFD development over ℤ[ω] (Proofs/EisensteinPhi3.lean,
-        zero global typeclass instances), finite-field ZMod modular arguments
-        and fiber-size/swap-isolation lemmas (Proofs/Phi3LinkingMap.lean), and
-        denominator-free integer linear combinations with decide/norm_num
+        zero global typeclass instances), Proofs/Phi3LinkingMap.lean (using ZMod
+        for the prime-factor residue lemma phi3_prime_factor_mod_three, exact
+        integer formulas and divisibility for swap isolation, and case analysis
+        over injectivity and co-linking identities for fiber cardinality <= 2),
+        and denominator-free integer linear combinations with decide/norm_num
         finite checks (Proofs/BigOmegaLinearBounds.lean).
   spend_usd: "subscription-based"
   notes: >-
