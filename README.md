@@ -1,10 +1,11 @@
 # Unconditional Linear Lower Bounds on $\Omega(n)$ in Terms of $\omega(n)$ for Odd Perfect Numbers
 
 [![CI](https://github.com/p-gourseaud/odd_perfect_bigomega_linear_bounds/actions/workflows/ci.yml/badge.svg)](https://github.com/p-gourseaud/odd_perfect_bigomega_linear_bounds/actions/workflows/ci.yml)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000091.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000091)
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.37.0-3B82F6)](lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2EA44F)](LICENSE)
 
-Standalone, unconditional Lean 4 (`v4.37.0`) + Mathlib formalization of two linear lower bounds relating $\Omega(n)$ (number of prime factors counted with multiplicity) to $\omega(n)$ (number of distinct prime factors) for odd perfect numbers (`Nat.Perfect n`), packaged for `lake comparator` verification and registration on [Palomar](https://palomar-registry.org/) ([submission form](https://submit.palomar-registry.org/)).
+Standalone, unconditional Lean 4 (`v4.37.0`) + Mathlib formalization of two linear lower bounds relating $\Omega(n)$ (number of prime factors counted with multiplicity) to $\omega(n)$ (number of distinct prime factors) for odd perfect numbers (`Nat.Perfect n`), verified via `lake comparator` (Lean's kernel, `con-ron`, and `nanoda`) and **registered on [Palomar](https://palomar-registry.org/) as [`PALOMAR-2026-12-24-000091`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000091)** (`v1`, 24 December 2026; Mathlib-only statement dependencies; [submission form](https://submit.palomar-registry.org/)).
 
 This proof first appeared in the author's parent Lean 4 repository [`p-gourseaud/perfect-number`](https://github.com/p-gourseaud/perfect-number) (commit `7756f11ddf400c80dde7e0d6904807c247d44ec0`, files `strategy/Strategy/Proofs/EisensteinPhi3.lean`, `Phi3LinkingMap.lean`, and `BigOmegaLinearBounds.lean`, archived at Zenodo DOI [`10.5281/zenodo.25443766`](https://doi.org/10.5281/zenodo.25443766)). The present repository extracts only its minimal 4-module unconditional dependency closure for standalone `lake comparator` verification.
 
@@ -56,6 +57,20 @@ ruby scripts/validate-formalization.rb
 lake exe cache get
 lake build Challenge Solution
 ./scripts/verify-comparator.sh
+```
+
+## Citation
+
+If you cite the registered Palomar record (`v1`, 24 December 2026), use:
+
+```bibtex
+@misc{palomar-2026-12-24-000091-v1,
+  author = {{Pierre Gourseaud}},
+  title = {{Unconditional Linear Lower Bounds on Ω(n) in Terms of ω(n) for Odd Perfect Numbers (51/19 General and 78/29 for 3 ∤ n)}},
+  year = {2026},
+  howpublished = {Palomar, PALOMAR-2026-12-24-000091 v1},
+  url = {https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000091&version=1},
+}
 ```
 
 ## AI Assistance Disclosure & License
